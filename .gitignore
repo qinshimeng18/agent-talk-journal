@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 数据目录不要放进仓库
+AgentTalkJournal/
+原始稿件/
+周汇总/
+月汇总/
+统计/
+journal.json
+journal-words/

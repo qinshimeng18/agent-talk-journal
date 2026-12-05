@@ -1,0 +1,63 @@
+{
+ "_说明": "复制到 <数据目录>/journal.json 后按需修改；所有字段都可省略。以下划线开头的字段会被忽略。",
+ "name": "我",
+ "since": "2026",
+ "project_roots": ["~/code/", "~/work/"],
+ "habits_file": "我的提问习惯.md",
+
+ "ai": {
+  "_说明": "weekly 让 Agent 写观察时执行的命令，提示词从标准输入传入。输出为 JSON 时取 result 字段，否则取整段标准输出。",
+  "command": ["claude", "-p", "--output-format", "json"],
+  "_pre_check": "可选：'文件路径:函数名'，函数返回 (是否可以调用, 说明)，例如先检查代理是否可用",
+  "pre_check": "",
+  "_env_hook": "可选：'文件路径:函数名'，函数返回调用 Agent 时使用的环境变量字典",
+  "env_hook": ""
+ },
+
+ "phrases": {
+  "_说明": "在默认的沟通说法表之外，追加自己常说的说法：说法 → 正则",
+  "交给你了": "交给你|你来定"
+ },
+
+ "page": {
+  "counts": {
+   "_说明": "自定义计数：名字 → 正则。文案里用 {c[名字]} 引用",
+   "why": "为什么"
+  },
+  "text": {
+   "hero_lead": "<br>从「问 AI 问题」，走到「让 Agent 干活」。",
+   "rhythm_h2": "夜里才是主场。",
+   "identity_h2": "不是在用 AI，<span class=\"grad gp\">是在带 AI。</span>",
+   "identity_lead": "说得最多的不是问题，而是「不要」「给我结论」「你自己测」。",
+   "footer_note": "解读文字写于 2026-12。"
+  },
+  "stages": [
+   {"when": "1–3 月", "name": "学习", "desc": "把 Agent 当搜索框和老师用。"},
+   {"when": "4–8 月", "name": "上手", "desc": "开始让 Agent 改代码、跑测试。"},
+   {"when": "9–12 月", "name": "带队", "desc": "一个 Agent 做，另一个审，最后写成 SOP。"}
+  ],
+  "highlights": [
+   {"tag": "数字彩蛋", "title": "亲手说了 {typed_wan} 万字。", "body": "约 {santi_fmt} 本《三体》，最长一个会话来回 {longest_session} 次。"}
+  ],
+  "differences": [
+   {"tag": "不是在问", "title": "只有 {question_pct}% 的消息是问句。", "body": "「为什么」问了 {c[why]} 次，其余大多是指令和反馈。"}
+  ]
+ },
+
+ "share": {
+  "text": {
+   "title": "我和 Agent 的一年",
+   "title_html": "我和 Agent<br>的一年",
+   "subtitle": "{days} 个活跃日，{sessions} 个会话",
+   "identity_h2": "不是在用 AI，<br><span class=\"grad gp\">是在带 AI。</span>",
+   "identity_desc": "先立边界，再要结果，要实测不要推断。",
+   "quote": "带 AI 和带人一样：<br><span class=\"grad go\">定目标、立边界、看结果。</span>"
+  },
+  "words": [["不要", 10], ["给我结论", 9], ["为什么", 8], ["你自己测", 7], ["说人话", 6], ["继续", 5], ["对齐", 3]],
+  "cards": [
+   {"big": "{question_pct}%", "label": "以问号结尾的「提问」", "note": "其余都是指令、反馈和拍板。"},
+   {"big": "{total_fmt}", "label": "亲手发给 Agent 的指令", "note": "{days} 个活跃日，最长连续 {streak} 天。"},
+   {"big": "{peak_fmt}", "label": "全天最活跃的一小时", "note": "深夜占 {late_pct}%。"}
+  ]
+ }
+}
