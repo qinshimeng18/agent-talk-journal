@@ -103,7 +103,7 @@ bash launchd/install-macos.sh ~/AgentTalkJournal
 | `phrases` | 追加你自己的口头禅：说法 → 正则 |
 | `page.text` / `page.stages` / `page.highlights` / `page.differences` | 汇总页的标题、阶段和解读卡片 |
 | `page.counts` | 自定义计数：名字 → 正则，文案里用 `{c[名字]}` 引用 |
-| `share.text` / `share.words` / `share.cards` | 分享长图的标题、身份句、词云词表和数据卡 |
+| `share.text` / `share.words` / `share.cards` | 分享长图开头的「年度报告」大标题（`report_title`）、个人标题、身份句、话题标签（`hashtags`）、词云词表和数据卡 |
 
 文案里可以写 `{统计字段}`，每周会自动更新。常用的有：`{total_fmt}`、`{days}`、`{sessions}`、`{streak}`、`{typed_wan}`、`{santi_fmt}`、`{peak_fmt}`、`{peak_hour_n}`、`{late_pct}`、`{question_pct}`、`{first_median}`、`{last_median}`、`{busiest_day}`、`{busiest_n}`、`{longest_session}`、`{median_len}`、`{top_cmd}`、`{top_word}`、`{month_len[2026-06]}`、`{phrases[不要]}`、`{c[自定义]}`。
 

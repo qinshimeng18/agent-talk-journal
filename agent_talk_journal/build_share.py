@@ -24,7 +24,8 @@ SHARE = CONF.get('share', {})
 GRADS = ['go', 'gb', 'gp', 'gg', 'gy', 'gk']
 
 TEXT = {
-    'tag': '{year} · 我的 Agent 使用年报',
+    'badge': '我的年度报告',
+    'report_title': 'Agent 使用年报',
     'title': '我和 Agent 的一年',
     'subtitle': '{days} 个活跃日，{sessions} 个会话',
     'hero_label': '条亲手发出的指令',
@@ -32,7 +33,8 @@ TEXT = {
     'identity_desc': '去掉名词，只留沟通里的说法。字越大，说得越多。',
     'cards_h2': '几个有意思的数字。',
     'quote': '',
-    'foot': '数据来自本人的 Agent 提问记录，自动统计，不含任何对话原文',
+    'hashtags': '#我的{year}Agent年报　#晒晒你的Agent用法',
+    'foot': '数据来自本人的 Agent 提问记录，自动统计，不含任何对话原文<br>用开源工具 agent-talk-journal 生成，你也可以测一测自己的',
 }
 
 DEFAULT_CARDS = [
@@ -75,6 +77,7 @@ def cloud(rs=None):
 def render(s):
     t = share_text(s)
     t.setdefault('title_html', t['title'])
+    t.setdefault('report_year', str(s['year']))
     cards = SHARE.get('cards') or DEFAULT_CARDS
     n = len(cards)
 
@@ -108,9 +111,16 @@ body {{ width: 1080px; color: #f5f5f7; -webkit-font-smoothing: antialiased;
 .gk {{ background-image: linear-gradient(90deg, #ff6482, #bf5af2); }}
 .muted {{ color: #6e6e73; }}
 .page {{ padding: 120px 72px 96px; }}
-.eyebrow {{ font-size: 30px; color: #a1a1a6; font-weight: 600; letter-spacing: .04em; text-align: center; }}
-h1 {{ font-size: 104px; line-height: 1.08; font-weight: 800; letter-spacing: -.035em; text-align: center; margin-top: 28px; }}
-.sub {{ font-size: 36px; color: #a1a1a6; text-align: center; margin-top: 28px; font-weight: 500; }}
+.head {{ text-align: center; }}
+.badge {{ display: inline-block; font-size: 32px; font-weight: 700; letter-spacing: .12em; color: #f5f5f7;
+  padding: 14px 36px; border-radius: 999px; border: 2px solid rgba(255,255,255,.28); }}
+.year {{ font-size: 200px; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: 44px; }}
+.rtitle {{ font-size: 120px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin-top: 8px; }}
+.bar {{ width: 120px; height: 8px; border-radius: 4px; margin: 56px auto 0;
+  background: linear-gradient(90deg, #ff9f0a, #ff375f); }}
+h1 {{ font-size: 64px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; text-align: center; margin-top: 56px; }}
+.sub {{ font-size: 36px; color: #a1a1a6; text-align: center; margin-top: 24px; font-weight: 500; }}
+.tags {{ font-size: 34px; font-weight: 700; text-align: center; margin-top: 80px; color: #f5f5f7; letter-spacing: .02em; }}
 .hero {{ font-size: 300px; font-weight: 800; letter-spacing: -.055em; line-height: 1; text-align: center; margin-top: 64px; }}
 .hero-l {{ text-align: center; font-size: 34px; color: #a1a1a6; margin-top: 8px; font-weight: 600; }}
 .sec {{ font-size: 30px; color: #a1a1a6; font-weight: 700; letter-spacing: .06em; margin: 120px 0 12px; }}
@@ -130,7 +140,12 @@ h2 {{ font-size: 72px; font-weight: 800; letter-spacing: -.03em; line-height: 1.
 .foot {{ font-size: 24px; color: #6e6e73; text-align: center; margin-top: 72px; line-height: 1.6; }}
 </style></head>
 <body><div class="page">
-  <div class="eyebrow">{t[tag]}</div>
+  <div class="head">
+    <div class="badge">{t[badge]}</div>
+    <div class="year grad go">{t[report_year]}</div>
+    <div class="rtitle">{t[report_title]}</div>
+    <div class="bar"></div>
+  </div>
   <h1>{t[title_html]}</h1>
   <div class="sub">{t[subtitle]}</div>
   <div class="hero grad go">{total}</div>
@@ -149,6 +164,7 @@ h2 {{ font-size: 72px; font-weight: 800; letter-spacing: -.03em; line-height: 1.
   </div>
 
   {quote}
+  <div class="tags">{t[hashtags]}</div>
   <div class="foot">{t[foot]}</div>
 </div></body></html>
 '''

@@ -47,7 +47,9 @@
  "share": {
   "text": {
    "title": "我和 Agent 的一年",
-   "title_html": "我和 Agent<br>的一年",
+   "title_html": "我和 Agent 的一年",
+   "report_title": "Agent 使用年报",
+   "hashtags": "#我的{year}Agent年报　#晒晒你的Agent用法",
    "subtitle": "{days} 个活跃日，{sessions} 个会话",
    "identity_h2": "不是在用 AI，<br><span class=\"grad gp\">是在带 AI。</span>",
    "identity_desc": "先立边界，再要结果，要实测不要推断。",
